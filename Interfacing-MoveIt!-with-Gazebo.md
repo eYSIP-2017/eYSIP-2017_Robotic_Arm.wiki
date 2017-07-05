@@ -17,7 +17,24 @@ Now we need to load the controller along with the Gazebo simulation. To do this 
 [scr20]: https://github.com/eYSIP-2017/eYSIP-2017_Robotic_Arm/blob/master/markdown/images/scr20.png
 
 This launch file spawns the robot model in Gazebo, publishes the joint states and attaches the trajectory controller.
+To launch the file type the following command in the terminal:
+
+    roslaunch final_gazebo robotic_arm_bringup_gazebo.launch
+
+The list of topics generated is as follows:
+
+![alt text][scr21]
+
+[scr21]: https://github.com/eYSIP-2017/eYSIP-2017_Robotic_Arm/blob/master/markdown/images/scr21.png
+
+We can see that an **action server** is started under the controller's name with the namespace of **follow_joint_trajectory**. MoveIt! will talk to this **action server** whenever it needs to execute a trajectory on the real robot or Gazebo.
 
 # Step 2 - Configuring moveit_simple_controller_manager
 
-Now we need to start MoveIt! in RViz. To do this, first we need to create some configuration files for MoveIt!
+Now we need to do control the arm in  Gazebo using MoveIt!. To do this, first we need to create a configuration file for talking with the trajectory controller in Gazebo from MoveIt!. Configuration file **controllers.yaml** is located in **/final_config/config/**. Here is the definition of the file:
+
+![alt text][scr22]
+
+[scr22]: https://github.com/eYSIP-2017/eYSIP-2017_Robotic_Arm/blob/master/markdown/images/scr22.png
+
+In this configuration file we tell MoveIt! the name of the **Action Server** that was created in the previous step. 
