@@ -29,4 +29,20 @@ Now we need to create a launch file which starts all the controllers along with 
 
 The launch files start the Gazebo simulation of the arm, load the controller configuration, load the joint state controller and joint position controllers and runs the robot state publisher, which publishes the joint states and TF.
 
+To test the arm in gazebo type the following command in the terminal: 
+    
+    roslaunch final_gazebo arm_test_gazebo.launch
 
+The topics generated from the controllers when we run this launch file are as follows:
+
+![alt text][scr18]
+
+[scr18]: https://github.com/eYSIP-2017/eYSIP-2017_Robotic_Arm/blob/master/markdown/images/scr18.png
+
+To move a robot joint in Gazebo, we have to publish a joint value with a message type std_msgs/Float64 to the joint position controller command topics.
+  
+    rostopic pub /robotic_arm/joint1_controller/command s_msgs/Float64 1.57
+
+To view the joint states type the following:
+
+    rostopic echo /robotic_arm/joint_states
