@@ -12,4 +12,12 @@ Here, the **joint_name** is the joint to which we attach the controller. The **h
 
 [scr15]: https://github.com/eYSIP-2017/eYSIP-2017_Robotic_Arm/blob/master/markdown/images/scr15.png
 
-After specifying the hardware interface type of the joint, we need to attach a ROS controller that is compatible with the hardware interface mentioned inside the transmission tags.
+After specifying the hardware interface type of the joint, we need to attach a ROS controller that is compatible with the hardware interface mentioned inside the transmission tags. To do this we need to create a configuration file. You can find the configuration file **robotic_arm_control.yaml** in  **/final_gazebo/config/**. Here is the configuration file definition:
+
+![alt text][scr16]
+
+[scr16]: https://github.com/eYSIP-2017/eYSIP-2017_Robotic_Arm/blob/master/markdown/images/scr16.png
+
+All the controllers are inside the namespace **robotic_arm** and the first lines represents the joint state controller, which will publish the joint state of the robot at the rate of 50 Hz. The remaining controllers are joint position controllers.
+
+After
