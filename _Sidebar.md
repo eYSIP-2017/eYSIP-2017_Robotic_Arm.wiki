@@ -1,4 +1,2 @@
-## 1. [[homebla| Home]]
-2. hi 
-    1. [[UM| Understanding MoveIt!]]
-    2. [[test| Install MoveIt!]]
+1. [[Home|Home]]
+2. Understanding MoveIt!
