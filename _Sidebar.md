@@ -1,3 +1,3 @@
 1. [[Home|Home]]
-2. [[Understanding MoveIt!|understanding_moveit]]
-    * [[Install MoveIt!|install_moveit]]
+2. [[Understanding MoveIt!|Understanding MoveIt!]]
+    * [[Install MoveIt!|Install MoveIt!]]
