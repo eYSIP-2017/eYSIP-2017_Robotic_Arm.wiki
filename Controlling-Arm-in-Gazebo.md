@@ -20,4 +20,13 @@ After specifying the hardware interface type of the joint, we need to attach a R
 
 All the controllers are inside the namespace **robotic_arm** and the first lines represents the joint state controller, which will publish the joint state of the robot at the rate of 50 Hz. The remaining controllers are joint position controllers.
 
-After
+Now we need to create a launch file which starts all the controllers along with the Gazebo simulation. The launch file 
+**arm_test_gazebo.launch** is located in **/final_gazebo/launch**. Here is some part of the launch file:
+
+![alt text][scr17]
+
+[scr17]: https://github.com/eYSIP-2017/eYSIP-2017_Robotic_Arm/blob/master/markdown/images/scr17.png
+
+The launch files start the Gazebo simulation of the arm, load the controller configuration, load the joint state controller and joint position controllers and runs the robot state publisher, which publishes the joint states and TF.
+
+
