@@ -1,4 +1,4 @@
 1. [[Home|Home]]
-2. [[Understanding MoveIt!|Understanding MoveIt!]]
+2. Setting Up MoveIt!
     * [[Install MoveIt!|Install MoveIt!]]
     * [[Setup Assistant Tool|Using Setup Assistant Tool to generate MoveIt! package]]
