@@ -37,4 +37,24 @@ Now we need to do control the arm in  Gazebo using MoveIt!. To do this, first we
 
 [scr22]: https://github.com/eYSIP-2017/eYSIP-2017_Robotic_Arm/blob/master/markdown/images/scr22.png
 
-In this configuration file we tell MoveIt! the name of the **Action Server** that was created in the previous step. 
+In this configuration file we tell MoveIt! the name of the **Action Server** that was created in the previous step. We specify the name of the controller that was created in previous step i.e. **robotic_arm/robotic_arm_controller** and specify the action namespace as **follow_joint_trajectory**. This is how MoveIt! will know which controller it has to talk to.
+
+Now we need to create a launch file to load this configuration file. The definition of **robotic_arm_moveit_controller_manager.launch**, located in **/final_config/launch/**, is as follows:
+
+![alt text][scr23]
+
+[scr23]: https://github.com/eYSIP-2017/eYSIP-2017_Robotic_Arm/blob/master/markdown/images/scr23.png
+
+This launch file starts the MoveItSimpleControllerManager and loads the joint trajectory controller interface defined inside controllers.yaml.
+
+Inside **/final_config/launch/** create **moveit_planning_execution.launch**. Definition is as follows:
+
+![alt text][scr24]
+
+[scr24]: https://github.com/eYSIP-2017/eYSIP-2017_Robotic_Arm/blob/master/markdown/images/scr24.png
+
+Inside **/final_config/launch/** create **robotic_arm_bringup_rviz.launch**. Definition is as follows:
+
+![alt text][scr25]
+
+[scr25]: https://github.com/eYSIP-2017/eYSIP-2017_Robotic_Arm/blob/master/markdown/images/scr25.png
