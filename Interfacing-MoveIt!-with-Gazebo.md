@@ -58,3 +58,11 @@ Inside **/final_config/launch/** create **robotic_arm_bringup_rviz.launch**. Def
 ![alt text][scr25]
 
 [scr25]: https://github.com/eYSIP-2017/eYSIP-2017_Robotic_Arm/blob/master/markdown/images/scr25.png
+
+Start Gazebo using the following command:
+
+    roslaunch final_gazebo robotic_arm_bringup_gazebo.launch
+
+Start motion planning of arm in Gazebo from MoveIt! RViz GUI using the following command:
+
+    roslaunch final_gazebo robotic_arm_bringup_rviz.launch
