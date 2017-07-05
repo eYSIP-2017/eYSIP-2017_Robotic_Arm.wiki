@@ -3,3 +3,4 @@
     * [[Install MoveIt!|Install MoveIt!]]
     * [[Setup Assistant Tool|Using Setup Assistant Tool to generate MoveIt! package]]
 3. [[Understanding MoveIt!|Understanding MoveIt!]]
+4. [[Controlling Arm in Gazebo|Controlling Arm in Gazebo]]
