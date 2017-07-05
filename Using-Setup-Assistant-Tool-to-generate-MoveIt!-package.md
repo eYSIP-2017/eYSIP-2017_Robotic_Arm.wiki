@@ -5,3 +5,8 @@ The SRDF file contains details about the arm joints, end effector joints, virtua
 joints, and also the collision link pairs. The configuration file contains details about the kinematic solvers, joint limits, controllers, and so on.
 
 # Step 1
+* Launch the setup assistant tool using the following command
+    
+      roslaunch moveit_setup_assistant setup_assistant.launch
+* Click on **Create New MoveIt! Configuration Package**
+* **Browse** the URDF file for which you want to generate the MoveIt! package and click on **Load**
