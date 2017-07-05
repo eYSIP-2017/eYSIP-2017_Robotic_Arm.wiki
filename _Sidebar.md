@@ -2,3 +2,4 @@
 2. Setting Up MoveIt!
     * [[Install MoveIt!|Install MoveIt!]]
     * [[Setup Assistant Tool|Using Setup Assistant Tool to generate MoveIt! package]]
+3. [[Understanding MoveIt!|Understanding MoveIt!]]
