@@ -29,6 +29,10 @@ Refer http://wiki.ros.org/dynamixel_controllers/Tutorials for detailed tutorials
 
 Specify the correct port name, baud rate and min and max motor IDs. Wait till the initialization is complete and all the motors are found by the package.
 
+* To start the controller manager type the following command:
+
+    roslaunch dxl_tutorial controller_manager.launch
+
 * To examine the motor feedback type the following command in the terminal:
 
     rostopic echo /motor_states/dxl_port
@@ -66,4 +70,19 @@ To see the list of topics generated type the following command:
 
 We will see that an **Action Server** is started under the **robotic_arm_controller** with action namespace of **follow_joint_trajectory**.
 
+## Step 3 - Publishing Joint States and TF of the Robotic Arm
+The next step is to convert the raw feedback from dynamixel motors into joint states and publish it. This is done by the script **state_publisher.py** located in **/dxl_tutorial/scripts** folder. Here is the definition of **robot_state.launch** located in **/dxl_tutorial/launch** folder:
+
+![alt text][scr30]
+
+[scr30]: https://github.com/eYSIP-2017/eYSIP-2017_Robotic_Arm/blob/master/markdown/images/scr30.png
+
+This launch file loads the URDF, starts the **state_publisher.py** script, joint_state_publisher node and robot_state_publisher node. 
+
+To view the arm feedback in RViz type the following commands:
+
+    roslaunch dxl_tutorial controller_manager.launch
+    roslaunch dxl_tutorial robot_state.launch
+    roslaunch dxl_tutorial rviz.launch
+    
 
