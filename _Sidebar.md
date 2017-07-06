@@ -5,3 +5,4 @@
 3. [[Understanding MoveIt!|Understanding MoveIt!]]
 4. [[Controlling Arm in Gazebo|Controlling Arm in Gazebo]]
 5. [[Interfacing MoveIt! with Gazebo|Interfacing MoveIt! with Gazebo]]
+6. [[Interfacing Real Robot with MoveIt!|Interfacing Real Robot with MoveIt!]]
