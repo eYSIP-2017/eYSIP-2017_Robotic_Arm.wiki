@@ -21,4 +21,26 @@ Refer http://wiki.ros.org/dynamixel_controllers/Tutorials for detailed tutorials
 
 ## Step 1 - Connecting to Dynamixel 
 
-* Create a launch file to start up the controller manager that will connect to the motors and publish raw feedback data (e.g. current position, goal position, error, etc.) at a specified rate. Here is the definition of  
+* Create a launch file to start up the controller manager that will connect to the motors and publish raw feedback data (e.g. current position, goal position, error, etc.) at a specified rate. Here is the definition of **controller_manager.launch** located in **/dxl_tutorial/launch/** folder:
+
+![alt text][scr26]
+
+[scr26]: https://github.com/eYSIP-2017/eYSIP-2017_Robotic_Arm/blob/master/markdown/images/scr26.png
+
+Specify the correct port name, baud rate and min and max motor IDs. Wait till the initialization is complete and all the motors are found by the package.
+
+* To examine the motor feedback type the following command in the terminal:
+
+    rostopic echo /motor_states/dxl_port
+
+## Step 2 - Creating a meta controller
+
+Meta controller is an action server that allows you to group up any number of motors and control it by an action client. 
+* Attach a Joint Position Controller to each Dynamixel motor. To do this we need create a configuration file specifying the parameters of the controller. Here is the code snippet from **controllers.yaml** located in **/dxl_tutorial/config** folader:
+
+![alt text][scr27]
+
+[scr27]: https://github.com/eYSIP-2017/eYSIP-2017_Robotic_Arm/blob/master/markdown/images/scr27.png
+
+* joint_name should be same as the joint name in URDF. Specify the ID of the Dynamixel motor to which the conroller is attached. Specify minimum,maximaum and initial position of the Dynamixel motor.
+
