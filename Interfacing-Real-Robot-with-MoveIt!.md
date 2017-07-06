@@ -31,11 +31,11 @@ Specify the correct port name, baud rate and min and max motor IDs. Wait till th
 
 * To start the controller manager type the following command:
 
-    roslaunch dxl_tutorial controller_manager.launch
+      roslaunch dxl_tutorial controller_manager.launch
 
 * To examine the motor feedback type the following command in the terminal:
 
-    rostopic echo /motor_states/dxl_port
+      rostopic echo /motor_states/dxl_port
 
 ## Step 2 - Creating a meta controller
 
@@ -87,11 +87,19 @@ To view the arm feedback in RViz type the following commands:
     
 ## Step 4 - Start MoveIt!
 
-* We need to edit the **controllers.yaml** file located in **/final_config/config** folder. Change the name of the controller from **robotic_arm/robotic_arm_controller** t0 **robotic_arm_controller**.
+* Before starting MoveIt! we need to edit the **controllers.yaml** file located in **/final_config/config** folder. Change the name of the controller from **robotic_arm/robotic_arm_controller** t0 **robotic_arm_controller**.
 
 Note:
 
-For Gazebo name should be **robotic_arm/robotic_arm_controller**
+For Gazebo name should be **robotic_arm/robotic_arm_controller**.
 
-For real robot name should be **robotic_arm_controller**
+For real robot name should be **robotic_arm_controller**.
 
+Upload the Arduino code onto Arduino Mega and make the circuit ready before starting motion planning.
+
+To start path planning on real robot type the following commands in the terminal:
+
+    roslaunch dxl_tutorial controller_manager.launch
+    roslaunch dxl_tutorial robot_state.launch
+    roslaunch dxl_tutorial start_meta_controller.launch
+    roslaunch final_config robotic_arm_bringup_rviz.launch
