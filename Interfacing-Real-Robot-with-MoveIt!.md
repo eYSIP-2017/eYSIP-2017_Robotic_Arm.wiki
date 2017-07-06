@@ -11,6 +11,14 @@ Here is the documentation of **trajectory_msgs/JointTrajectory Message** : http:
 * MoveIt! generates the motion plan in the from of **trajectory_msgs/JointTrajectory message**.
 * MoveIt! sends the trajectory to the **Joint Trajectory Action Controller** by connecting to the **follow_joint_trajectory topic**.
 
+# Steps to interface Dynamixel AX-12A with ROS package dynamixel_motor
+
 Now we need to implement the Joint Trajectory Action Controller on our real robot which will process the trajectory_msgs/JointTrajectory Message sent by MoveIt!. 
 
-For this we use the **ROS package dynamixel_motor**.
+For this we use the **ROS package dynamixel_motor**. This package provides the implementation of Joint Trajectory Action Controller for dynamixel motors.
+
+Refer http://wiki.ros.org/dynamixel_controllers/Tutorials for detailed tutorials on dynamixel_motor package.
+
+## Step 1 - Connecting to Dynamixel 
+
+* Create a launch file to start up the controller manager that will connect to the motors and publish raw feedback data (e.g. current position, goal position, error, etc.) at a specified rate. Here is the definition of  
