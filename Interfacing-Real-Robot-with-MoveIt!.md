@@ -85,4 +85,13 @@ To view the arm feedback in RViz type the following commands:
     roslaunch dxl_tutorial robot_state.launch
     roslaunch dxl_tutorial rviz.launch
     
+## Step 4 - Start MoveIt!
+
+* We need to edit the **controllers.yaml** file located in **/final_config/config** folder. Change the name of the controller from **robotic_arm/robotic_arm_controller** t0 **robotic_arm_controller**.
+
+Note:
+
+For Gazebo name should be **robotic_arm/robotic_arm_controller**
+
+For real robot name should be **robotic_arm_controller**
 
