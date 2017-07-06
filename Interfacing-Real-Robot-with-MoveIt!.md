@@ -36,11 +36,34 @@ Specify the correct port name, baud rate and min and max motor IDs. Wait till th
 ## Step 2 - Creating a meta controller
 
 Meta controller is an action server that allows you to group up any number of motors and control it by an action client. 
-* Attach a Joint Position Controller to each Dynamixel motor. To do this we need create a configuration file specifying the parameters of the controller. Here is the code snippet from **controllers.yaml** located in **/dxl_tutorial/config** folader:
+* Attach a Joint Position Controller to each Dynamixel motor. To do this we need create a configuration file specifying the parameters of the controller. Here is the code snippet from **controllers.yaml** located in **/dxl_tutorial/config** folder:
 
 ![alt text][scr27]
 
 [scr27]: https://github.com/eYSIP-2017/eYSIP-2017_Robotic_Arm/blob/master/markdown/images/scr27.png
 
 * joint_name should be same as the joint name in URDF. Specify the ID of the Dynamixel motor to which the conroller is attached. Specify minimum,maximaum and initial position of the Dynamixel motor.
+
+* Now we need to create a configuration file for **JointTrajectoryActionController**. Here is the definition of **joints_trajectory_controller.yaml** file located in **/dxl_tutorial/config** folder: 
+
+![alt text][scr28]
+
+[scr28]: https://github.com/eYSIP-2017/eYSIP-2017_Robotic_Arm/blob/master/markdown/images/scr28.png
+
+* Now create a launch file to load controller parameters to the parameter server and start up the controller. Here is the definition of **start_meta_controller.launch** file located in **/dxl_tutorial/launch** folder:
+
+![alt text][scr29]
+
+[scr29]: https://github.com/eYSIP-2017/eYSIP-2017_Robotic_Arm/blob/master/markdown/images/scr29.png
+
+Start the controller manager and then load the controllers using the command
+    
+    roslaunch dxl_tutorial start_meta_controller.launch
+
+To see the list of topics generated type the following command:
+
+    rostopic list
+
+We will see that an **Action Server** is started under the **robotic_arm_controller** with action namespace of **follow_joint_trajectory**.
+
 
